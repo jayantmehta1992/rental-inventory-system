@@ -23,14 +23,15 @@ A2. Git workflow
 • CI on every PR: lint, type-check, unit tests, and apply all migrations to a fresh local Supabase and run the database tests.
 • Merge by squash merge, then delete the branch. Migrations are applied to the production Supabase project only after merge to main, manually by the owner (supabase db push).
 • Phase finish: create a git tag phase-<n>-done on main.
-A3. Development environment (Docker)
-Nothing is installed on the host machine except Docker and the editor.
-• A .devcontainer/ config (Node LTS image, pinned versions) so the project opens with Reopen in Container in VS Code or in GitHub Codespaces.
-• Local database through the Supabase CLI (supabase start runs Postgres, Auth, Storage and Studio in Docker). A seed script loads sample branch, staff, dresses, customers and bookings.
-• Two cloud Supabase projects: dev and prod (the free plan allows two active projects). Day-to-day work uses the local stack or dev. Prod is never touched from Copilot sessions.
-• All schema changes are migration files in supabase/migrations/. The database must be rebuildable from scratch using only migrations plus the seed.
-• Secrets live in a git-ignored .env. Provide .env.example. Only the public Supabase URL and anon key appear in client code.
-• One-command setup documented in the README.
+## A3. Development environment
+
+- Development happens directly on the developer's machine. Node (LTS) and npm are already installed. Do NOT create a .devcontainer and do not use Docker for the app or its tooling.
+- Pin the Node version in .nvmrc and in package.json engines. Pin all dependencies. Install no global tools; the Supabase CLI is a devDependency run with npx.
+- Docker is used ONLY for the optional local database: npx supabase start (Postgres, Auth, Storage, Studio). A seed script loads sample branch, staff, dresses, customers and bookings.
+- Two cloud Supabase projects exist: dev and prod. Day-to-day work uses the local stack or dev. Prod is never touched from Copilot sessions.
+- All schema changes are migration files in supabase/migrations/. The database must be rebuildable from scratch using only migrations plus the seed.
+- Secrets live in a git-ignored .env, with a .env.example provided. Only the public Supabase URL and anon key appear in client code.
+- Setup must work with: git clone, npm install, copy .env.example to .env, npm run dev. Document this in the README.
 A4. Locked product decisions
 1.  Buffer days are an admin-only feature flag. Default off: an item is blocked from pickup date through expected return date inclusive and is available the next day (booked 4 Dec, due back 6 Dec, available from 7 Dec).
 2.  Cross-branch booking is not applicable now. A branch books only its own items. Keep the data model ready (home_branch_id, current_branch_id, branch_id on every table, setting allow_cross_branch_booking = false).
