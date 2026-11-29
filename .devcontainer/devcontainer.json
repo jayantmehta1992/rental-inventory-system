@@ -1,0 +1,19 @@
+{
+  "name": "Rental Inventory System",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-24-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "GitHub.copilot"
+      ]
+    }
+  },
+  "forwardPorts": [5173, 54321, 54322, 54323, 54324],
+  "postCreateCommand": "echo 'Dev container created. Extend this command with project setup when ready.'"
+}
